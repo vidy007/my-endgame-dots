@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+COORDS="55.03N 82.92E"
+SET="$HOME/.local/bin/theme-switch"
+STATE="$HOME/.local/state/theme"
+
+if sunwait poll $COORDS | grep -qi '^day'; then
+    want=light
+else
+    want=dark
+fi
+
+[[ "$(cat "$STATE" 2>/dev/null)" == "$want" ]] && exit 0 
+"$SET" "$want" && echo "$want" > "$STATE"

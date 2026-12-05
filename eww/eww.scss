@@ -1,0 +1,136 @@
+* {
+  all: unset;
+  min-width: 0px;
+  border-radius: 2px;
+}
+
+window {
+  background: #191724;
+  color: #e0def4;
+  font-size: 14px;
+
+  & > * {
+    margin: 5px;
+  }
+  font-family: "IBM Plex Mono";
+}
+
+.ws {
+  padding-top: 10px;
+}
+
+.workspace-dot {
+  min-width: 12px;
+  min-height: 20px;
+  padding: 0;
+
+  color: #524f67;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+
+  font-size: 13px;
+}
+
+.workspace-dot:hover {
+  color: #ebbcba;
+}
+
+.workspace-dot.active {
+  color: #e0def4;
+}
+
+.kbd-metric {
+  background-color: #524f67;
+  color: #e0def4;
+  padding: 6px 0px;
+  min-height: 0px;
+}
+
+.volume-metric {
+  background-color: #26233a;
+  color: #e0def4;
+  padding: 0;
+  margin: 0;
+
+  scale { padding-bottom: 3px; }
+
+  .miniscale {
+    margin: 0;
+    padding: 0;
+    min-height: 2px;
+    scale, scale trough {
+      margin: 0;
+      padding: 0;
+      min-height: 2px;
+    }
+  }
+  
+  .volicon {
+    padding: 6px 0 6px 3.5px;
+  }
+
+  slider {
+    all: unset;
+    padding: 0;
+    min-height: 2px;
+    margin: 0;
+  }
+
+  scale trough highlight {
+    all: unset;
+    padding: 0;
+    background-color: #ebbcba;
+    border-radius: 2px;
+  }
+  scale trough {
+    padding: 0;
+    border-radius: 1px;
+    background-color: #524f67;
+    min-width: 26px;
+    min-height: 65px;
+  }
+}
+
+.battery {
+    color: #26233a;
+    .baticon {
+      font-family: "Symbols Nerd Font";
+      font-size: 1.6em;
+      min-width: 0;
+      padding: 5px 0;
+      margin: 0;
+    }
+}
+
+// .metric {
+//   background-color: #26233a;
+//   padding: 5px 0px;
+// }
+//
+// .metric-icon {
+//   font-family: "Font Awesome 6 Free";
+//   font-size: 10px;
+// }
+//
+
+menu {
+	padding: 5px 0px;
+        background-color: #26233a;
+	>menuitem {
+                font-size: 14px;
+		padding: 2px 0px;
+		&:disabled label {
+			color: #524f67;
+		}
+		&:hover {
+                background-color: #524f67;
+		}
+	}
+	separator {
+		padding-top: 1px;
+		&:last-child {
+			padding: unset;
+		}
+	}
+}

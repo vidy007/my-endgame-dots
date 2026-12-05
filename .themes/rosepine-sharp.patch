@@ -1,0 +1,331 @@
+diff --git a/themes/src/sass/_tweaks-temp.scss b/themes/src/sass/_tweaks-temp.scss
+index eacba67f..9a6df842 100644
+--- a/themes/src/sass/_tweaks-temp.scss
++++ b/themes/src/sass/_tweaks-temp.scss
+@@ -7,7 +7,7 @@ $colorscheme: 'default';
+ $opacity: 'default';
+ 
+ // Theme primary color
+-$theme: 'default';
++$theme: 'pink';
+ 
+ // Theme size
+ $compact: 'false';
+@@ -25,7 +25,7 @@ $blackness: 'false';
+ $outline: 'false';
+ 
+ // Windows button style : mac/normal
+-$window_button: 'mac';
++$window_button: 'normal';
+ 
+ // Gnome-Shell float panel version
+ $float: 'false';
+diff --git a/themes/src/sass/_variables.scss b/themes/src/sass/_variables.scss
+index 7067ee33..8e1e3fe3 100644
+--- a/themes/src/sass/_variables.scss
++++ b/themes/src/sass/_variables.scss
+@@ -13,11 +13,11 @@ $menuitem-size: if($compact == 'false', 28px, 24px);
+ $root-font-size: if($compact == 'false', 14px, 13px);
+ 
+ // Radiuses
+-$window-radius: 12px;
+-$modal-radius: 9px;
+-$corner-radius: 12px;
++$window-radius: 6px;
++$modal-radius: 6px;
++$corner-radius: 4px;
+ $menu-radius: $corner-radius;
+-$menuitem-radius: $menu-radius;
++$menuitem-radius: 3px;
+ $circular-radius: 9999px;
+ 
+ // Durations
+diff --git a/themes/src/sass/gtk/_common-3.0.scss b/themes/src/sass/gtk/_common-3.0.scss
+index 4148a1b4..e7ab962b 100644
+--- a/themes/src/sass/gtk/_common-3.0.scss
++++ b/themes/src/sass/gtk/_common-3.0.scss
+@@ -2307,7 +2307,7 @@ modelbutton.flat arrow {
+ 	background-clip: padding-box;
+ 	color: $text-secondary;
+ 	font-weight: 500;
+-	border-radius: $modal-radius;
++	border-radius: 2px;
+ 
+ 	&:hover {
+ 		background-color: if($variant == 'light', $grey-100, $fill);
+@@ -2339,7 +2339,7 @@ notebook {
+ 	}
+ 
+ 	&.frame {
+-		border-radius: $modal-radius + $space-size;
++		border-radius: $corner-radius;
+ 
+ 		scrolledwindow.frame {
+ 			border: none;
+@@ -2348,7 +2348,7 @@ notebook {
+ 		frame {
+ 			> border {
+ 				border: none;
+-				border-radius: $modal-radius;
++				border-radius: $corner-radius;
+ 			}
+ 
+ 			> list {
+@@ -2364,7 +2364,7 @@ notebook {
+ 		background-color: $fill;
+ 		padding: $space-size / 2;
+ 		margin: $space-size / 2;
+-		border-radius: $modal-radius + $space-size / 2;
++		border-radius: $menuitem-radius;
+ 		// background-clip: border-box;
+ 
+ 		&.top > tabs > arrow {
+@@ -2836,6 +2836,7 @@ radio {
+ 
+ %check,
+ check {
++	border-radius: $menuitem-radius;
+ 	&:checked {
+ 		-gtk-icon-source: -gtk-scaled(
+ 			- gtk-recolor(url('assets/scalable/checkbox-checked-symbolic.svg')),
+@@ -3464,14 +3465,14 @@ actionbar > revealer > box {
+ 	border-radius: 0 0 $corner-radius $corner-radius;
+ 
+ 	button {
+-		border-radius: $corner-radius - $space-size;
++		border-radius: max(0px, $corner-radius - $space-size);
+ 
+ 		&:not(.suggested-action):not(.destructive-action):not(.combo) {
+ 			@extend %button-on-indicator;
+ 		}
+ 
+ 		&.combo:only-child {
+-			border-radius: $corner-radius - $space-size;
++			border-radius: max(0px, $corner-radius - $space-size);
+ 			color: $text;
+ 			background-color: if($variant == 'light', rgba($base, 0.4), $fill);
+ 
+@@ -4105,7 +4106,7 @@ placessidebar.sidebar {
+ 		margin: 0; // Remove unwanted hard-coded vertical margins with -1px
+ 		padding: 0;
+ 		color: $text;
+-		border-radius: $corner-radius - $space-size;
++		border-radius: max(0px, $corner-radius - $space-size);
+ 
+ 		&:hover,
+ 		&:active {
+@@ -5100,3 +5101,63 @@ popover.emoji-completion {
+ 		background-color: $overlay-hover;
+ 	}
+ }
++
++// Material You style slider: bar thumb with a gap, thicker rounded track
++scale:not(.color):not(.marks-before):not(.marks-after) {
++	$m3-track: 6px;
++	$m3-thumb-len: 26px;
++	$m3-thumb-w: 4px;
++	$m3-gap: 3px;
++
++	&.horizontal { min-height: $m3-track; padding-top: ($medium-size - $m3-track) / 2; padding-bottom: ($medium-size - $m3-track) / 2; }
++	&.vertical { min-width: $m3-track; padding-left: ($medium-size - $m3-track) / 2; padding-right: ($medium-size - $m3-track) / 2; }
++
++	trough, highlight, fill { border-radius: $m3-track / 2; }
++
++	slider {
++		border-radius: $m3-thumb-w / 2;
++		background-color: $primary;
++		box-shadow: 0 0 0 $m3-gap $background;
++		&:hover { background-color: mix($primary, $text, 80%); box-shadow: 0 0 0 $m3-gap $background; }
++		&:active { background-color: mix($primary, $text, 65%); box-shadow: 0 0 0 $m3-gap $background; }
++		&:disabled { background-color: mix($text, $background, 35%); box-shadow: 0 0 0 $m3-gap $background; }
++	}
++	&.horizontal slider { min-width: $m3-thumb-w; min-height: $m3-thumb-len; margin: (-($m3-thumb-len - $m3-track) / 2) 0; }
++	&.vertical slider { min-width: $m3-thumb-len; min-height: $m3-thumb-w; margin: 0 (-($m3-thumb-len - $m3-track) / 2); }
++}
++
++// Pill thumb for scales with marks (replaces the teardrop asset)
++scale {
++	$pill-w: 10px;
++	$pill-h: 20px;
++	$pill-off: -($pill-h - 2px) / 2;
++	$pill-off-ft: -($pill-h - 4px) / 2;
++
++	@each $o in horizontal, vertical {
++		@each $m in 'marks-before:not(.marks-after)', 'marks-after:not(.marks-before)' {
++			&.#{$o}.#{$m} slider {
++				&,
++				&:hover,
++				&:active,
++				&:disabled,
++				&:focus,
++				&:focus:hover {
++					min-width: if($o == horizontal, $pill-w, $pill-h);
++					min-height: if($o == horizontal, $pill-h, $pill-w);
++					margin: if($o == horizontal, $pill-off 0, 0 $pill-off);
++					border-radius: $pill-w / 2;
++					background-image: none;
++					background-color: $primary;
++					box-shadow: none;
++					animation: none;
++				}
++				&:hover { background-color: mix($primary, $text, 80%); }
++				&:active { background-color: mix($primary, $text, 65%); }
++				&:disabled { background-color: mix($text, $background, 35%); }
++			}
++			&.#{$o}.#{$m}.fine-tune slider {
++				margin: if($o == horizontal, $pill-off-ft 0, 0 $pill-off-ft);
++			}
++		}
++	}
++}
+diff --git a/themes/src/sass/gtk/_common-4.0.scss b/themes/src/sass/gtk/_common-4.0.scss
+index ca1f5344..a400860a 100644
+--- a/themes/src/sass/gtk/_common-4.0.scss
++++ b/themes/src/sass/gtk/_common-4.0.scss
+@@ -2578,7 +2578,7 @@ magnifier {
+ 	border: none;
+ 	background-clip: padding-box;
+ 	font-weight: 500;
+-	border-radius: $modal-radius;
++	border-radius: 2px;
+ 	@include button(flat-normal);
+ 
+ 	&:hover:not(:checked):not(:selected) {
+@@ -2626,13 +2626,13 @@ notebook {
+ 	&.frame {
+ 		background-color: $base;
+ 		background-color: if($variant == 'light', rgba($white, 0.6), $fill);
+-		border-radius: $modal-radius + $space-size;
++		border-radius: $corner-radius;
+ 	}
+ 
+ 	&.frame frame {
+ 		> border {
+ 			border: none;
+-			border-radius: $modal-radius;
++			border-radius: $corner-radius;
+ 		}
+ 
+ 		> list {
+@@ -2649,7 +2649,7 @@ notebook {
+ 		background-color: $fill;
+ 		// padding: $space-size / 2;
+ 		margin: $space-size / 2;
+-		border-radius: $modal-radius + $space-size / 2;
++		border-radius: $menuitem-radius;
+ 		// background-clip: border-box;
+ 
+ 		&.top > tabs > arrow {
+@@ -3496,6 +3496,7 @@ radio {
+ %check,
+ check {
+ 	-gtk-icon-size: 20px;
++	border-radius: $menuitem-radius;
+ 
+ 	&:checked {
+ 		-gtk-icon-source: -gtk-scaled(
+@@ -6149,3 +6150,60 @@ emoji-completion-row {
+ popover.entry-completion > contents {
+ 	padding: 0;
+ }
++
++// Material You style slider: bar thumb with a gap, thicker rounded track
++scale:not(.color):not(.marks-before):not(.marks-after) {
++	$m3-track: 6px;
++	$m3-thumb-len: 26px;
++	$m3-thumb-w: 4px;
++	$m3-gap: 3px;
++
++	&.horizontal { min-height: $m3-track; padding-top: ($medium-size - $m3-track) / 2; padding-bottom: ($medium-size - $m3-track) / 2; }
++	&.vertical { min-width: $m3-track; padding-left: ($medium-size - $m3-track) / 2; padding-right: ($medium-size - $m3-track) / 2; }
++
++	> trough, > trough > highlight, > trough > fill { border-radius: $m3-track / 2; }
++
++	> trough > slider {
++		border-radius: $m3-thumb-w / 2;
++		background-color: $primary;
++		box-shadow: 0 0 0 $m3-gap $background;
++		&:hover { background-color: mix($primary, $text, 80%); box-shadow: 0 0 0 $m3-gap $background; }
++		&:active { background-color: mix($primary, $text, 65%); box-shadow: 0 0 0 $m3-gap $background; }
++		&:disabled { background-color: mix($text, $background, 35%); box-shadow: 0 0 0 $m3-gap $background; }
++	}
++	&.horizontal > trough > slider { min-width: $m3-thumb-w; min-height: $m3-thumb-len; margin: (-($m3-thumb-len - $m3-track) / 2) 0; }
++	&.vertical > trough > slider { min-width: $m3-thumb-len; min-height: $m3-thumb-w; margin: 0 (-($m3-thumb-len - $m3-track) / 2); }
++}
++
++// Pill thumb for scales with marks (replaces the rotated teardrop)
++scale {
++	$pill-w: 10px;
++	$pill-h: 20px;
++	$pill-off: -($pill-h - 2px) / 2;
++	$pill-off-ft: -($pill-h - 4px) / 2;
++
++	@each $o in horizontal, vertical {
++		@each $m in 'marks-before:not(.marks-after)', 'marks-after:not(.marks-before)' {
++			&.#{$o}.#{$m} > trough > slider {
++				&,
++				&:hover,
++				&:active,
++				&:disabled {
++					transform: none;
++					min-width: if($o == horizontal, $pill-w, $pill-h);
++					min-height: if($o == horizontal, $pill-h, $pill-w);
++					margin: if($o == horizontal, $pill-off 0, 0 $pill-off);
++					border-radius: $pill-w / 2;
++					background-color: $primary;
++					box-shadow: none;
++				}
++				&:hover { background-color: mix($primary, $text, 80%); }
++				&:active { background-color: mix($primary, $text, 65%); }
++				&:disabled { background-color: mix($text, $background, 35%); }
++			}
++			&.#{$o}.#{$m}.fine-tune > trough > slider {
++				margin: if($o == horizontal, $pill-off-ft 0, 0 $pill-off-ft);
++			}
++		}
++	}
++}
+diff --git a/themes/src/sass/gtk/apps/_gnome-3.0.scss b/themes/src/sass/gtk/apps/_gnome-3.0.scss
+index 41a307b2..a86172d7 100644
+--- a/themes/src/sass/gtk/apps/_gnome-3.0.scss
++++ b/themes/src/sass/gtk/apps/_gnome-3.0.scss
+@@ -594,7 +594,7 @@ frame.gedit-map-frame > border {
+ 		padding: 0;
+ 		margin: -1px;
+ 		color: $text;
+-		border-radius: $corner-radius - $space-size;
++		border-radius: max(0px, $corner-radius - $space-size);
+ 
+ 		&:hover,
+ 		&:active,
+@@ -639,7 +639,7 @@ frame.gedit-map-frame > border {
+ 	}
+ 
+ 	slider {
+-		border: $corner-radius - 8px solid transparent;
++		border: max(0px, $corner-radius - 8px) solid transparent;
+ 	}
+ 
+ 	&.overlay-indicator {
+@@ -649,7 +649,7 @@ frame.gedit-map-frame > border {
+ 
+ 			slider {
+ 				border: none;
+-				margin: $corner-radius - 8px - $space-size / 2;
++				margin: max(0px, $corner-radius - 8px - $space-size / 2);
+ 			}
+ 
+ 			button {
+diff --git a/themes/src/sass/gtk/apps/_libadwaita.scss b/themes/src/sass/gtk/apps/_libadwaita.scss
+index f717be11..69c35be4 100644
+--- a/themes/src/sass/gtk/apps/_libadwaita.scss
++++ b/themes/src/sass/gtk/apps/_libadwaita.scss
+@@ -112,7 +112,7 @@
+ 		on($indicator, fill)
+ 	);
+ 	color: on($indicator, secondary);
+-	border-radius: $corner-radius - $space-size;
++	border-radius: max(0px, $corner-radius - $space-size);
+ 
+ 	&:focus-within {
+ 		color: on($indicator);
