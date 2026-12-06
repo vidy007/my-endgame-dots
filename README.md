@@ -1,4 +1,5 @@
 <p style="text-align: center;"><strong>my dotfiles</strong></p>
+
 ### about
 a tiny rice i made using general tools a few scripts (which are completely optional)
 ### what i use here
