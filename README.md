@@ -1,3 +1,5 @@
+| light | dark |
+| ----- | ---- |
 | ![screenshot 1](./screenshots/Screenshot_061226_132436.png) | ![screenshot 2](./screenshots/Screenshot_061226_132458.png) |
 <p align="center"><strong>my dotfiles</strong></p>
 
