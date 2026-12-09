@@ -1,6 +1,10 @@
 | light | dark |
 | ----- | ---- |
 | ![](./screenshots/Screenshot_061226_132436.png) | ![](./screenshots/Screenshot_061226_132458.png) |
+| ------------ |
+|   showcase   |
+| ------------ |
+| ![](./videos/showcase.mp4) |
 
 <p align="center"><strong>my dotfiles</strong></p>
 
